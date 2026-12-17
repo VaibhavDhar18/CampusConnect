@@ -1,3 +1,5 @@
+import { BlogNav } from "../components/BlogNav.jsx";
+
 
 // Example social icons (replace with your own SVGs or images)
 const socials = [
@@ -11,12 +13,7 @@ export function Blog() {
     return (
         <div className="min-h-screen flex flex-col bg-gray-50">
             {/* Navbar */}
-            <nav className="w-full bg-blue-500 text-white flex space-x-8 px-8 py-2 font-medium rounded-b">
-                <a href="#" className="hover:underline">Home</a>
-                <a href="#" className="hover:underline">Blog</a>
-                <a href="#" className="hover:underline">About me</a>
-                <a href="#" className="hover:underline">Subscribe</a>
-            </nav>
+            <BlogNav colorClass="bg-blue-500" />
 
             {/* Main Content */}
             <main className="flex-1 flex flex-col items-center px-2 md:px-0">

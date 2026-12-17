@@ -9,28 +9,12 @@ import gallery3 from "/images/gallery3.svg";
 import gallery4 from "/images/gallery4.svg";
 import gallery5 from "/images/gallery5.svg";
 
+import { AppShell } from "../components/AppShell.jsx";
+
 export function About() {
     return (
-        <div className="min-h-screen bg-gray-200">
-            {/* Top Bar */}
-            <div className="flex items-center justify-between px-4 py-2 bg-white border-b-2 border-blue-400">
-                <div className="flex items-center space-x-2">
-                    <img src="/images/logo.svg" alt="Sidebar" className="w-8 h-8" />
-                    <input
-                        type="text"
-                        placeholder="Hey there!"
-                        className="ml-4 px-4 py-1 rounded-full bg-gray-200 text-gray-700 focus:outline-none w-64"
-                    />
-                </div>
-                <div className="flex items-center space-x-4">
-                    <span role="img" aria-label="bell" className="text-xl">🔔</span>
-                    <span role="img" aria-label="edit" className="text-xl">✏️</span>
-                    <span role="img" aria-label="profile" className="text-xl">🧑‍🎓</span>
-                </div>
-            </div>
-
-            {/* Main Content */}
-            <div className="px-10 py-8">
+        <AppShell greeting="Hey there!">
+            <div>
                 <div className="flex flex-row justify-between">
                     {/* Left Content */}
                     <div className="flex-1">
@@ -74,6 +58,6 @@ export function About() {
                     </div>
                 </div>
             </div>
-        </div>
+        </AppShell>
     );
 }

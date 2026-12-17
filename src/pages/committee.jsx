@@ -10,6 +10,7 @@ import orientationIcon from "/images/orientationIcon.svg";
 import campusTourIcon from "/images/campusTour.svg";
 import quizIcon from "/images/quizIcon.svg";
 import resumeIcon from "/images/resumeIcon.svg";
+import { AppShell } from "../components/AppShell.jsx";
 
 const updates = [
     {
@@ -37,30 +38,9 @@ const updates = [
 export function Committee() {
     const navigate = useNavigate();
     return (
-        <div className="min-h-screen bg-gray-200">
-            {/* Top Bar */}
-            <div className="flex items-center justify-between px-4 py-2 bg-white border-b-2 border-blue-400">
-                <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                        {/* Replace with your sidebar icon */}
-                        <img src="/images/logo.svg" alt="logo" className="size-8 rounded-lg" />
-                    </div>
-                    <input
-                        type="text"
-                        placeholder="Greetings!"
-                        className="ml-4 px-4 py-1 rounded-full bg-gray-200 text-gray-700 focus:outline-none w-64"
-                    />
-                </div>
-                <div className="flex items-center space-x-4">
-                    {/* Replace with your actual icons */}
-                    <span role="img" aria-label="bell" className="text-xl">🔔</span>
-                    <span role="img" aria-label="edit" className="text-xl">✏️</span>
-                    <span role="img" aria-label="profile" className="text-xl">🧑‍🎓</span>
-                </div>
-            </div>
-
-            {/* Main Content */}
-            <div className="flex px-8 py-6 space-x-8">
+        <AppShell greeting="Greetings!">
+            <h1 className="text-3xl font-bold mb-4">Committee</h1>
+            <div className="flex space-x-8">
                 {/* Left: Committees */}
                 <div className="flex-1">
                     {/* Your Committees */}
@@ -121,6 +101,6 @@ export function Committee() {
                     </div>
                 </div>
             </div>
-        </div>
+        </AppShell>
     );
 }

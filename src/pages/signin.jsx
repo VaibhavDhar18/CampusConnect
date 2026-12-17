@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
+import { api } from "../api.js";
+import { setToken } from "../auth.js";
 
 export function Signin() {
     const [username, setusername] = useState("");
@@ -20,13 +21,15 @@ export function Signin() {
         }
 
         try {
-            const response = await axios.post("http://localhost:3001/api/signin", {
+            const response = await api.post("/signin", {
                 username,
                 password,
             });
 
             if (response.data.token) {
-                navigate("/dashboard");
+                // Keep the token so the next pages can prove who is logged in.
+                setToken(response.data.token);
+                navigate("/dashboard", { replace: true });
             } else {
                 alert(response.data.message);
             }
@@ -64,7 +67,7 @@ export function Signin() {
                             onChange={(e) => setpassword(e.target.value)}
                         />
 
-                        <a href="#" className="text-sm text-blue-500 hover:underline mb-4 inline-block">Forgot Password?</a>
+                        <Link to="/forgot-password" className="text-sm text-blue-500 hover:underline mb-4 inline-block">Forgot Password?</Link>
 
                         <button
                             type="submit"
@@ -73,19 +76,6 @@ export function Signin() {
                             Sign in
                         </button>
                     </form>
-
-                    <div className="mt-6 text-center text-gray-500">or continue with</div>
-                    <div className="flex justify-center gap-4 mt-4">
-                        <button className="p-2 rounded-full border hover:shadow">
-                            <img src="https://img.icons8.com/color/48/google-logo.png" alt="google" className="h-6 w-6" />
-                        </button>
-                        <button className="p-2 rounded-full border hover:shadow">
-                            <img src="https://img.icons8.com/ios-glyphs/30/github.png" alt="github" className="h-6 w-6" />
-                        </button>
-                        <button className="p-2 rounded-full border hover:shadow">
-                            <img src="https://img.icons8.com/fluency/48/facebook-new.png" alt="facebook" className="h-6 w-6" />
-                        </button>
-                    </div>
 
                     <div className="mt-6 text-center">
                         <span>Don't have an account yet? </span>

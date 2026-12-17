@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import { api } from "../api.js";
 import { useNavigate } from "react-router-dom";
 
 const avatars = [
@@ -49,7 +49,7 @@ export function Signup() {
         }
 
         try {
-            const response = await axios.post("http://localhost:3001/api/signup", {
+            const response = await api.post("/signup", {
                 username,
                 password,
                 firstname,
